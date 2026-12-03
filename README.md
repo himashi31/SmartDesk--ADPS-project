@@ -1,3 +1,69 @@
+
+## Run SmartDesk with Docker
+
+### Requirements
+
+- Git
+- Docker Desktop
+- Internet connection for the first build
+
+### Installation
+
+1. Clone the repository:
+
+   git clone https://github.com/himashi31/SmartDesk--ADPS-project.git
+
+2. Open the project folder:
+
+   cd SmartDesk--ADPS-project
+
+3. Create a local environment file (Windows CMD):
+
+   copy .env.example .env
+
+4. Open .env and replace the placeholder values with
+   your own database password and a random JWT secret
+   of at least 32 characters.
+
+5. Start Docker Desktop.
+
+6. Build and start the application:
+
+   docker compose up -d --build
+
+7. Check container status:
+
+   docker compose ps
+
+### Application URLs
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8080
+- Health check: http://localhost:8080/api/health
+- MySQL host port: 3307
+
+### Local Demo Accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@smartdesk.local | Password123! |
+| Technician | tech1@smartdesk.local | Password123! |
+| User | user1@smartdesk.local | Password123! |
+
+These accounts are for local testing only.
+
+### Stop the Application
+
+docker compose down
+
+Database records are preserved in the Docker volume.
+
+### Security
+
+- Never commit the .env file.
+- Use unique local passwords and JWT secrets.
+- Demo accounts must not be used in production.
+
 # SmartDesk – IT Help Desk & Ticket Management System
 
 A centralized web platform for **reporting, assigning, tracking and resolving IT support requests**.
